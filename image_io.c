@@ -7,7 +7,7 @@
 #include "stb_write.h"
 
 #include "image_io.h"
-#include "domain_blocks.h"
+#include "blocks.h"
 
 Image imageVide(int largeur, int hauteur, int nbCanaux)
 {
@@ -162,47 +162,4 @@ double* valeursZone1D(CanalImage img, int x, int y, int size)
             pixels[i + size*j] = img.data[i + x][j + y];
 
     return pixels;
-}
-
-/* divise la taille de la zone par 2 */
-CanalPixel** redimensionneZone(CanalPixel** zone, int ancienneTaille, int nouvelleTaille)
-{
-    if( nouvelleTaille * 2 != ancienneTaille )
-    {
-        printf("ERREUR : une zone de pixels ne peut être redimensionnée que par un facteur 1/2.\n");
-        return NULL;
-    }
-
-    CanalPixel **nouvelleZone = malloc(nouvelleTaille * sizeof(CanalPixel*));
-
-    for(int i = 0 ; i < nouvelleTaille ; ++i)
-    {
-        nouvelleZone[i] = malloc(nouvelleTaille * sizeof(CanalPixel));
-        for(int j = 0 ; j < nouvelleTaille ; ++j)
-        {
-            nouvelleZone[i][j] = (zone[i * 2][j * 2] + zone[i * 2 + 1][j * 2]
-                                + zone[i * 2][j * 2 + 1] + zone[i * 2 + 1][j * 2 + 1]) / 4;
-        }
-    }
-
-    return nouvelleZone;
-}
-
-CanalPixel** redimensionneZoneRectangle(CanalPixel** zone, int largeur, int hauteur)
-{
-    int nl = largeur / 2;
-    int nh = hauteur / 2;
-    CanalPixel **nouvelleZone = malloc(nl * sizeof(CanalPixel*));
-
-    for(int i = 0 ; i < nl ; ++i)
-    {
-        nouvelleZone[i] = malloc(nh * sizeof(CanalPixel));
-        for(int j = 0 ; j < nh ; ++j)
-        {
-            nouvelleZone[i][j] = (zone[i * 2][j * 2] + zone[i * 2 + 1][j * 2]
-                                + zone[i * 2][j * 2 + 1] + zone[i * 2 + 1][j * 2 + 1]) / 4;
-        }
-    }
-
-    return nouvelleZone;
 }

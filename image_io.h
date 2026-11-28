@@ -45,7 +45,5 @@ CanalImage extraitCanal(Image img, int iCanal);
 void remplaceCanal(Image img, int iCanal, CanalImage canal);
 
 double* valeursZone1D(CanalImage img, int x, int y, int size);
-CanalPixel** redimensionneZone(CanalPixel** zone, int ancienneTaille, int nouvelleTaille);
-CanalPixel** redimensionneZoneRectangle(CanalPixel** zone, int largeur, int hauteur);
 
 #endif

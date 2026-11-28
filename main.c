@@ -2,8 +2,7 @@
 #include <stdio.h>
 
 #include "image_io.h"
-#include "range_blocks.h"
-#include "domain_blocks.h"
+#include "blocks.h"
 #include "decompression.h"
 #include "IFS.h"
 
@@ -12,12 +11,19 @@ Fonction* trouveIFS(CanalImage img, const int RBsize, int *nbRB, int pas)
     printf("trouveIFS.\n");
     RangeBlock *rangeBlocks = trouveRBs(img, RBsize, nbRB);
     Fonction *ifs = malloc((*nbRB) * sizeof(Fonction));
+    double* ecarts = malloc((*nbRB) * sizeof(double));
+    for(int i = 0; i < (*nbRB); i++)
+        ecarts[i] = 100000;
 
-    for(int i = 0 ; i < (*nbRB) ; ++i)
+    for(int yDB = 0; yDB < img.hauteur - RBsize*2 ; yDB += pas)
     {
-        if(i % 1000 == 0)
-            printf("range block %d sur %d\n", i, *nbRB);
-        ifs[i] = trouveDB(img, rangeBlocks[i], RBsize, pas);
+        if(yDB % 50 == 0)
+            printf("ligne %d sur %d\n", yDB, img.hauteur - RBsize*2);
+        for(int xDB = 0 ; xDB < img.largeur - RBsize*2 ; xDB += pas)
+        {
+                
+            testDB(img, rangeBlocks, xDB, yDB, RBsize, ifs, *nbRB, ecarts);
+        }
     }
 
     free(rangeBlocks);
