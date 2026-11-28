@@ -35,9 +35,9 @@ void encodeIFS(char *nomFichier, const IFS ifs)
         for(int i = 0 ; i < ifs.nbFonctions ; ++i)
         {
             if(ifs.fs[c][i].pente == 0.)
-                fprintf(fichier, "%4.3lf\n", ifs.fs[c][i].y0);
+                fprintf(fichier, "%.lf.\n", ifs.fs[c][i].y0);
             else
-                fprintf(fichier, "%d %d %4.3lf %4.3lf\n", ifs.fs[c][i].x, ifs.fs[c][i].y, ifs.fs[c][i].pente, ifs.fs[c][i].y0);
+                fprintf(fichier, "%d %d %lf %lf\n", ifs.fs[c][i].x, ifs.fs[c][i].y, ifs.fs[c][i].pente, ifs.fs[c][i].y0);
         }
     }
     fclose(fichier);

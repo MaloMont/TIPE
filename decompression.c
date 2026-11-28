@@ -8,25 +8,6 @@
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
 
-CanalPixel** redimensionneZoneRect(double** zone, int largeur, int hauteur)
-{
-    int nl = largeur / 2;
-    int nh = hauteur / 2;
-    CanalPixel **nouvelleZone = malloc(nl * sizeof(CanalPixel*));
-
-    for(int i = 0 ; i < nl ; ++i)
-    {
-        nouvelleZone[i] = malloc(nh * sizeof(CanalPixel));
-        for(int j = 0 ; j < nh ; ++j)
-        {
-            nouvelleZone[i][j] = (CanalPixel)((zone[i * 2][j * 2] + zone[i * 2 + 1][j * 2]
-                                + zone[i * 2][j * 2 + 1] + zone[i * 2 + 1][j * 2 + 1]) / 4.);
-        }
-    }
-
-    return nouvelleZone;
-}
-
 void iter(const Fonction* ifs, CanalImage *canal, const int sizeRB, const int nbIter)
 {
     srand(time(NULL));
