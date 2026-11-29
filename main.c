@@ -17,7 +17,7 @@ Fonction* trouveIFS(CanalImage img, const int RBsize, int *nbRB, int pas)
 
     for(int yDB = 0; yDB < img.hauteur - RBsize*2 ; yDB += pas)
     {
-        if(yDB % 50 == 0)
+        if(yDB % (pas*50) == 0)
             printf("ligne %d sur %d\n", yDB, img.hauteur - RBsize*2);
         for(int xDB = 0 ; xDB < img.largeur - RBsize*2 ; xDB += pas)
         {

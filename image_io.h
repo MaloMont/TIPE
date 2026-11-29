@@ -44,6 +44,6 @@ Image imageVide(int largeur, int hauteur, int nbCanaux);
 CanalImage extraitCanal(Image img, int iCanal);
 void remplaceCanal(Image img, int iCanal, CanalImage canal);
 
-double* valeursZone1D(CanalImage img, int x, int y, int size);
+void valeursZone1D(CanalImage img, int x, int y, int size, double* pixels);
 
 #endif

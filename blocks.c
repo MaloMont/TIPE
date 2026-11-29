@@ -43,11 +43,12 @@ void testDB(CanalImage img, RangeBlock* rangeBlocks, int xDB, int yDB, int RBsiz
 {
     double *valeursDB = combiValeursRedim(img, xDB, yDB, RBsize);
 
+    double* valeursRB = malloc(RBsize * RBsize * sizeof(double));
     for(int i = 0 ; i < nbRB ; i++)
     {
         if(ecarts[i] != 0)
         {
-            double* valeursRB = valeursZone1D(img, rangeBlocks[i].x, rangeBlocks[i].y, RBsize);
+            valeursZone1D(img, rangeBlocks[i].x, rangeBlocks[i].y, RBsize, valeursRB);
             double ecart = ecarts[i] + 1., pente = 0., y0 = 0.;
             if(linreg(RBsize * RBsize, valeursDB, valeursRB, &pente, &y0, &ecart) != 0)
                 printf("WARNING: la régression linéaire a levé une erreur.\n");
@@ -61,9 +62,9 @@ void testDB(CanalImage img, RangeBlock* rangeBlocks, int xDB, int yDB, int RBsiz
             }
             else if(ecart == ecarts[i] && ifs[i].pente != 0)//ça signifie que le DB est identique à un autre déjà étudié
                 i = nbRB;
-            free(valeursRB);
         }
     }
 
+    free(valeursRB);
     free(valeursDB);
 }

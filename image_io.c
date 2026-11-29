@@ -153,13 +153,9 @@ CanalImage extraitCanal(Image img, int iCanal)
 /* extrait de img le carré de size * size commençant en (x, y)
  * le place directement dans un tableau de double
  */
-double* valeursZone1D(CanalImage img, int x, int y, int size)
+void valeursZone1D(CanalImage img, int x, int y, int size, double* pixels)
 {
-    double *pixels = malloc(size * size * sizeof(double*));
-
     for(int i = 0 ; i < size ; ++i)
         for(int j = 0 ; j < size ; ++j)
             pixels[i + size*j] = img.data[i + x][j + y];
-
-    return pixels;
 }
